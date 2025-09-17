@@ -10,16 +10,16 @@ public class Principal {
 		System.out.println("=== ATIVIDADE JAVA BÁSICO - 10 QUESTÕES ===\n");
 		
 		// Executar todas as questões
-		questao1_Scanner(scan);
-		questao2_Print();
-		questao3_For();
-		questao4_If(scan);
-		questao5_While(scan);
-		questao6_Metodos();
-		questao7_ScannerIf(scan);
-		questao8_ForPrint();
+//		questao1_Scanner(scan);
+//		questao2_Print();
+//		questao3_For();
+//		questao4_If(scan);
+//		questao5_While(scan);
+//		questao6_Metodos();
+//		questao7_ScannerIf(scan);
+//		questao8_ForPrint();
 		questao9_WhileScanner(scan);
-		questao10_MetodosFor();
+//		questao10_MetodosFor();
 		
 		scan.close();
 	}
@@ -31,7 +31,11 @@ public class Principal {
 	// e exiba uma mensagem de boas-vindas personalizada
 	// Exemplo: "Olá João! Você tem 20 anos. Seja bem-vindo(a)!"
 	public static void questao1_Scanner(Scanner scan) {
-		
+		System.out.println("Informe seu nome");
+		String nome = scan.nextLine();
+		System.out.println("Informe sua idade");
+		int idade = scan.nextInt();
+		System.out.printf("Olá %s! Você tem %d anos. Seja bem-vindo(a)!",nome,idade);
 	}
 	
 	// ========================================
@@ -43,7 +47,9 @@ public class Principal {
 	public static void questao2_Print() {
 		System.out.println("=== QUESTÃO 2 - PRINT ===");
 		// SEU CÓDIGO AQUI
-		
+		for(int i = 0;i <= 10;i++) {
+			System.out.printf(" %d x %d =%d\n",5,i,i*5);
+		}
 	}
 	
 	// ========================================
@@ -55,8 +61,11 @@ public class Principal {
 	public static void questao3_For() {
 		System.out.println("=== QUESTÃO 3 - FOR ===");
 		// SEU CÓDIGO AQUI
-		
-		System.out.println();
+		int soma = 0;
+		for(int i = 0;i <=100;i++) {
+			soma+=i;
+		}
+		System.out.printf("A soma dos valores e %d",soma);
 	}
 	
 	// ========================================
@@ -70,8 +79,17 @@ public class Principal {
 		System.out.println("=== QUESTÃO 4 - IF ===");
 		System.out.println("Digite sua nota (0 a 10):");
 		// SEU CÓDIGO AQUI
-		
-		System.out.println();
+		 double nota = scan.nextDouble(); // ler oque o usuario escreveu
+
+		    if (nota >= 7) {
+		        System.out.println("Parabéns! Você foi APROVADO!");
+		    } else if (nota >= 4) { 
+		        System.out.println("Você está em RECUPERAÇÃO. Estude mais!");
+		    } else {
+		        System.out.println("Infelizmente você foi REPROVADO. Tente novamente!");
+		    }
+
+		    System.out.println();
 	}
 	
 	// ========================================
@@ -84,9 +102,17 @@ public class Principal {
 		System.out.println("Digite números inteiros (digite 0 para parar):");
 		// SEU CÓDIGO AQUI
 		
+		 int numero;
+		    int soma = 0;
+		    numero = scan.nextInt();
+		    while (numero != 0) {
+		        soma += numero;
+		        numero = scan.nextInt();
+		    }
+		    System.out.println("A soma dos números digitados é: " + soma);
+		    System.out.println();
 		System.out.println();
 	}
-	
 	// ========================================
 	// QUESTÃO 6 - MÉTODOS (Função)
 	// ========================================
@@ -96,9 +122,29 @@ public class Principal {
 	public static void questao6_Metodos() {
 		System.out.println("=== QUESTÃO 6 - MÉTODOS ===");
 		// SEU CÓDIGO AQUI
-		
-		System.out.println();
+			Scanner scanner = new Scanner(System.in);
+		    System.out.print("Digite o primeiro número: ");
+		    int num1 = scanner.nextInt();
+
+		    System.out.print("Digite o segundo número: ");
+		    int num2 = scanner.nextInt();
+
+		    int maior = encontrarMaior1(num1, num2);
+
+		    System.out.println("O maior número entre " + num1 + " e " + num2 + " é: " + maior);
+
+		    System.out.println();
+		    scanner.close();
 	}
+	public static int encontrarMaior1(int a, int b) {
+	    if (a > b) {
+	        return a;
+	    } else {
+	        return b;
+	    }
+	}
+	
+
 	
 	// ========================================
 	// QUESTÃO 7 - SCANNER + IF
@@ -109,10 +155,16 @@ public class Principal {
 		System.out.println("=== QUESTÃO 7 - SCANNER + IF ===");
 		System.out.println("Digite um número inteiro:");
 		// SEU CÓDIGO AQUI
-		
-		System.out.println();
-	}
-	
+		   int numero = scan.nextInt();
+
+		    if (numero % 2 == 0) {
+		        System.out.println("O número " + numero + " é PAR.");
+		    } else {
+		        System.out.println("O número " + numero + " é ÍMPAR.");
+		    }
+
+		    System.out.println();
+		}
 	// ========================================
 	// QUESTÃO 8 - FOR + PRINT
 	// ========================================
@@ -121,7 +173,9 @@ public class Principal {
 	public static void questao8_ForPrint() {
 		System.out.println("=== QUESTÃO 8 - FOR + PRINT ===");
 		// SEU CÓDIGO AQUI
-		
+	    for (int i = 2; i <= 20; i += 2) {
+	        System.out.println(i);
+	    }
 		System.out.println();
 	}
 	
@@ -134,9 +188,23 @@ public class Principal {
 		System.out.println("=== QUESTÃO 9 - WHILE + SCANNER ===");
 		System.out.println("Digite números (digite um número negativo para parar):");
 		// SEU CÓDIGO AQUI
-		
+		 int numero;
+		    int cont = 0;
+
+		    numero = scan.nextInt();
+
+		    while (numero >= 0) { 
+		        if (numero > 0) {
+		            cont++;
+		        }
+		        numero = scan.nextInt();
+		    }
+
+		    System.out.println("Quantidade de números positivos digitados: " + cont);
+		    System.out.println();
 		System.out.println();
 	}
+	
 	
 	// ========================================
 	// QUESTÃO 10 - MÉTODOS + FOR
@@ -148,10 +216,23 @@ public class Principal {
 	public static void questao10_MetodosFor() {
 		System.out.println("=== QUESTÃO 10 - MÉTODOS + FOR ===");
 		// SEU CÓDIGO AQUI
-		
-		System.out.println();
-	}
-	
+		  Scanner scanner = new Scanner(System.in);
+	        int num1 = 5;
+	        int num2 = 7;
+	        long fatorial1 = calcularFatorial1(num1);
+	        long fatorial2 = calcularFatorial1(num2);
+	        System.out.println("Fatorial de " + num1 + " = " + fatorial1);
+	        System.out.println("Fatorial de " + num2 + " = " + fatorial2);
+	        System.out.println();
+	        scanner.close();
+	    }
+	    public static long calcularFatorial1(int n) {
+	        long result = 1;
+	        for (int i = n; i >= 1; i--) {
+	            result *= i;
+	        }
+	        return result;
+	    }
 	// ========================================
 	// MÉTODO PARA QUESTÃO 6
 	// ========================================
